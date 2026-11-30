@@ -24,7 +24,7 @@ S = 3  # image pixels per local unit
 HEAD_C = np.array([0.0, -298.0])
 HEAD_R = (95.0, 80.0)
 NECK = (0.0, -222.0)
-INK_W_LOCAL = 2.7  # contour weight in local units
+INK_W_LOCAL = 3.3  # contour weight in local units (Sample 1 heavier irregular ink)
 ARM_INK = 4.6
 HAND_R = 9.0
 LENGTHS = [60, 58]
@@ -158,16 +158,23 @@ def paint_head(spec, view, expr):
     hair = spec.get('hair')
     if hair:
         hp = spec['hair_pts'][view]
-        _, hm = pk.painted_shape(img, [tuple(to_img(box, q)) for q in hp], hair, seed + 'hair', INK_W_LOCAL * S, cell=40, strength=0.2)
+        _, hm = pk.painted_shape(img, [tuple(to_img(box, q)) for q in hp], hair, seed + 'hair', INK_W_LOCAL * S, cell=40, strength=0.3)
+        # strand strokes and a glossy highlight
+        c = np.mean(np.asarray(hp, float), axis=0)
+        for j in range(4):
+            a = np.asarray(hp[1], float) * (1 - j / 4) + np.asarray(hp[3], float) * (j / 4)
+            pk.stroke(img, to_img(box, [a, (a + c) / 2 + [0, 6], c + [0, 18]]), INK_W_LOCAL * S * 0.4, seed + 'hs' + str(j), color=pk.mix(hair, (20, 10, 10), 0.45), pressure=0.4)
+        pk.stroke(img, to_img(box, [np.asarray(hp[1], float) + [3, 6], c + [0, -2]]), INK_W_LOCAL * S * 0.6, seed + 'hg', color=pk.mix(hair, (255, 240, 220), 0.45), pressure=0.3, alpha=200)
     fx = 0 if view == 'front' else 30
     # blush
     blush = (238, 164, 170)
-    if view == 'front':
-        for x in (-58, 58):
-            pk.blob(img, tuple(to_img(box, (x, -268))), (15 * S, 9 * S), blush, blur=5 * S, alpha=150)
-    else:
-        pk.blob(img, tuple(to_img(box, (76, -268))), (12 * S, 8 * S), blush, blur=5 * S, alpha=150)
-        pk.blob(img, tuple(to_img(box, (-10, -268))), (14 * S, 9 * S), blush, blur=5 * S, alpha=140)
+    cheeks = [(-58, -268, 15), (58, -268, 15)] if view == 'front' else [(76, -268, 12), (-10, -268, 14)]
+    for x, y, r in cheeks:
+        pk.blob(img, tuple(to_img(box, (x, y))), (r * S, r * 0.6 * S), blush, blur=5 * S, alpha=150)
+        # Sample-style hatch marks inside the blush
+        for j in range(3):
+            hx = x - r * 0.45 + j * r * 0.42
+            pk.stroke(img, to_img(box, [(hx, y + 3), (hx + 4, y - 4)]), INK_W_LOCAL * S * 0.32, seed + 'bh' + str(x) + str(j), color=(214, 112, 122), taper=True, pressure=0.2)
     # features
     if view == 'front':
         eyes = [(-34, -302), (34, -302)]
@@ -314,10 +321,25 @@ def paint_body(spec, view):
         if side in order:
             continue
         g = sleeves[side]
-        pk.poly_shape(img, [tuple(to_img(box, q)) for q in g['poly']], pk.mix(col, (255, 255, 255), 0.03), seed + side, W, wob=0.6, strength=0.2)
-        # a single fold line along the sleeve
-        a = g['poly'][0] * 0.5 + g['poly'][5] * 0.5 + g['d'] * 14
-        pk.stroke(img, to_img(box, [a, a + g['d'] * 24 + g['n'] * 3]), W * 0.6, seed + side + 'fold', pressure=0.3)
+        pk.poly_shape(img, [tuple(to_img(box, q)) for q in g['poly']], pk.mix(col, (255, 255, 255), 0.03), seed + side, W, wob=0.6, strength=0.24)
+        # folds along the sleeve and a turned-back cuff band at the opening
+        a = g['poly'][0] * 0.5 + g['poly'][5] * 0.5 + g['d'] * 12
+        pk.stroke(img, to_img(box, [a, a + g['d'] * 20 + g['n'] * 4]), W * 0.55, seed + side + 'fold', pressure=0.35)
+        pk.stroke(img, to_img(box, [a + g['n'] * 6 + g['d'] * 8, a + g['d'] * 26 + g['n'] * 8]), W * 0.4, seed + side + 'fold2', pressure=0.35)
+        o, d_, n_ = g['opening'], g['d'], g['n']
+        band = [o + n_ * 11.5 - d_ * 1, o - n_ * 11.5 - d_ * 1, o - n_ * 12.5 - d_ * 9, o + n_ * 12.5 - d_ * 9]
+        pk.poly_shape(img, [tuple(to_img(box, q)) for q in band], pk.mix(col, (40, 30, 20), 0.18), seed + side + 'cuffband', W * 0.7, wob=0.3, strength=0.2)
+    # garment light: soft warm highlight on the lit shoulder, painted shadow under the arms
+    pk.blob(img, tuple(to_img(box, (-30 + front_x, -228))), (26 * S, 14 * S), (255, 236, 190), blur=9 * S, alpha=70)
+    # epaulettes on both shoulders
+    for sx_ in (-1, 1):
+        ex = sx_ * (44 if view == 'front' else 36) + (front_x * 0.3 if view != 'front' else 0)
+        pk.poly_shape(img, [tuple(to_img(box, q)) for q in [(ex - 12, -250), (ex + 12, -249), (ex + 13, -242), (ex - 12, -241)]], pk.mix(col, (60, 44, 30), 0.12), seed + 'ep' + str(sx_), W * 0.6, wob=0.3, strength=0.2)
+        pk.blob(img, tuple(to_img(box, (ex + sx_ * 6, -245.5))), (2.6 * S, 2.6 * S), (214, 182, 96))
+    # hem stitching
+    for k in range(12):
+        x = -62 + k * 11 + front_x * 0.2
+        pk.stroke(img, to_img(box, [(x, -110), (x + 5, -110)]), W * 0.35, seed + 'hem' + str(k), taper=False, pressure=0.1)
     # collar / neck: painted white neck stub so the head mount lies on body paint
     neck = [(-17 + front_x * 0.4, -262), (17 + front_x * 0.4, -262), (18 + front_x * 0.4, -238), (-18 + front_x * 0.4, -238)]
     pk.poly_shape(img, [tuple(to_img(box, q)) for q in neck], pk.SKIN, seed + 'neck', W * 0.8, wob=0.3, strength=0.03, tex=0.01, outline=False)

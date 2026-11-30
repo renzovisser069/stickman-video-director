@@ -321,6 +321,17 @@ def to_rgba8(c):
     return np.uint8(np.clip(np.concatenate([rgb, a], axis=2), 0, 1) * 255 + 0.5)
 
 
+def bloom(c, K, amount=0.22, threshold=0.72):
+    """Soft restrained glow from the brightest painted areas (sun, clouds, walls)."""
+    rgb = c[:, :, :3]
+    lum = rgb.max(axis=2, keepdims=True)
+    hi = rgb * np.clip((lum - threshold) / (1 - threshold), 0, 1)
+    small = cv2.resize(hi, (max(1, rgb.shape[1] // 4), max(1, rgb.shape[0] // 4)), interpolation=cv2.INTER_AREA)
+    small = cv2.GaussianBlur(small, (0, 0), 6)
+    glow = cv2.resize(small, (rgb.shape[1], rgb.shape[0]), interpolation=cv2.INTER_LINEAR)
+    c[:, :, :3] = 1 - (1 - rgb) * (1 - glow * amount)
+
+
 def vignette(c, K, strength=0.18):
     h, w = c.shape[:2]
     key = ('vig', w, h, strength)

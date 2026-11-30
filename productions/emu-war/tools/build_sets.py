@@ -188,34 +188,149 @@ def sky(L, y1, top=(118, 170, 214), horizon=(240, 222, 182)):
 
 # ------------------------------------------------------------------ sets
 
+def haybale(L, x, y, s, seed):
+    pts = [(x - 60 * s, y), (x - 66 * s, y - 40 * s), (x - 40 * s, y - 70 * s), (x + 40 * s, y - 72 * s), (x + 66 * s, y - 42 * s), (x + 62 * s, y)]
+    L.shape(pts, (226, 186, 104), seed, strength=0.3, cell=24, tex=0.12)
+    r = pk.rng(seed + 'st')
+    for i in range(18):
+        xx = x + r.uniform(-55, 55) * s
+        yy = y - r.uniform(8, 62) * s
+        L.line([(xx, yy), (xx + r.uniform(6, 14) * s, yy + r.uniform(-3, 3) * s)], 1.3 * s, seed + str(i), color=(176, 132, 64))
+    L.blob((x, y + 3 * s), (72 * s, 9 * s), (110, 64, 40), blur=4, alpha=90)
+
+
+def cart(L, x, y, s, seed):
+    L.shape([(x - 90 * s, y - 40 * s), (x + 90 * s, y - 40 * s), (x + 84 * s, y - 92 * s), (x - 84 * s, y - 92 * s)], (156, 104, 64), seed + 'box', smooth=False, strength=0.3, cell=30)
+    for k in range(3):
+        yy = y - (52 + k * 14) * s
+        L.line([(x - 84 * s, yy), (x + 84 * s, yy)], 1.4 * s, seed + 'pl' + str(k), color=(110, 70, 44))
+    L.shape([(x + 86 * s, y - 50 * s), (x + 170 * s, y - 30 * s), (x + 172 * s, y - 24 * s), (x + 86 * s, y - 42 * s)], (130, 88, 54), seed + 'shaft', smooth=False)
+    for wx in (-56, 56):
+        L.shape([(x + wx * s + 34 * s * math.cos(a), y - 34 * s + 34 * s * math.sin(a)) for a in np.linspace(0, 6.28, 14, endpoint=False)], (120, 80, 50), seed + 'w' + str(wx), w=0.9, strength=0.25)
+        L.shape([(x + wx * s + 26 * s * math.cos(a), y - 34 * s + 26 * s * math.sin(a)) for a in np.linspace(0, 6.28, 14, endpoint=False)], (196, 160, 112), seed + 'wi' + str(wx), w=0.6)
+        for k in range(6):
+            a = k * math.pi / 3
+            L.line([(x + wx * s, y - 34 * s), (x + wx * s + 26 * s * math.cos(a), y - 34 * s + 26 * s * math.sin(a))], 1.6 * s, seed + 'sp' + str(wx) + str(k), color=(110, 70, 44))
+    haybale(L, x - 20 * s, y - 88 * s, 0.75 * s, seed + 'load')
+    L.blob((x, y + 2), (110 * s, 10 * s), (110, 64, 40), blur=4, alpha=90)
+
+
+def flowers(L, x, y, s, seed, n=7):
+    r = pk.rng(seed)
+    cols = [(240, 214, 90), (236, 120, 110), (246, 240, 226), (200, 150, 220)]
+    for i in range(n):
+        fx, fy = x + r.uniform(-40, 40) * s, y + r.uniform(-10, 8) * s
+        L.line([(fx, fy + 12 * s), (fx + r.uniform(-3, 3), fy)], 1.4 * s, seed + 'st' + str(i), color=(100, 130, 70))
+        c = cols[r.integers(len(cols))]
+        L.blob((fx, fy), (4.2 * s, 3.6 * s), c)
+        L.blob((fx, fy), (1.4 * s, 1.4 * s), (150, 90, 40))
+
+
+def big_farmhouse(L, x, y, s, seed):
+    """Weatherboard homestead with veranda, flower boxes and corrugated roof."""
+    # rainwater tank
+    L.shape([(x - 250 * s, y), (x - 250 * s, y - 92 * s), (x - 176 * s, y - 98 * s), (x - 176 * s, y)], (176, 182, 182), seed + 'tank', smooth=False, strength=0.3)
+    for k in range(7):
+        L.line([(x - 250 * s, y - k * 13 * s - 6 * s), (x - 176 * s, y - k * 13 * s - 8 * s)], 1.0, seed + 'tk' + str(k), color=(120, 126, 128))
+    L.shape([(x - 256 * s, y - 92 * s), (x - 213 * s, y - 112 * s), (x - 170 * s, y - 98 * s)], (150, 156, 158), seed + 'tkr', smooth=False)
+    # walls
+    L.shape([(x - 160 * s, y), (x - 160 * s, y - 104 * s), (x + 160 * s, y - 104 * s), (x + 160 * s, y)], (240, 228, 202), seed + 'walls', smooth=False, strength=0.25)
+    for k in range(9):
+        L.line([(x - 158 * s, y - k * 11.5 * s - 4 * s), (x + 158 * s, y - k * 11.5 * s - 4 * s)], 0.9, seed + 'wb' + str(k), color=(196, 180, 152))
+    # roof with corrugation and gutter
+    L.shape([(x - 186 * s, y - 100 * s), (x - 110 * s, y - 176 * s), (x + 110 * s, y - 176 * s), (x + 186 * s, y - 100 * s)], (176, 72, 58), seed + 'roof', smooth=False, strength=0.3)
+    for k in range(22):
+        xx = x - 176 * s + k * 16.5 * s
+        L.line([(xx, y - 102 * s), (xx + (x - xx) * 0.1, y - 172 * s)], 1.0, seed + 'cr' + str(k), color=(140, 54, 44))
+    L.shape([(x + 70 * s, y - 160 * s), (x + 70 * s, y - 206 * s), (x + 92 * s, y - 206 * s), (x + 92 * s, y - 160 * s)], (150, 96, 80), seed + 'chim', smooth=False)
+    # veranda roof + posts
+    L.shape([(x - 172 * s, y - 70 * s), (x + 172 * s, y - 70 * s), (x + 186 * s, y - 52 * s), (x - 186 * s, y - 52 * s)], (196, 108, 84), seed + 'ver', smooth=False, strength=0.25)
+    for k in range(6):
+        px = x - 160 * s + k * 64 * s
+        L.shape([(px - 3 * s, y), (px - 3 * s, y - 54 * s), (px + 3 * s, y - 54 * s), (px + 3 * s, y)], (232, 222, 200), seed + 'post' + str(k), w=0.5, smooth=False)
+    L.blob((x, y - 30 * s), (160 * s, 26 * s), (120, 90, 70), blur=6, alpha=70)  # veranda shade
+    # door + windows with shutters and flower boxes
+    L.shape([(x - 18 * s, y), (x - 18 * s, y - 50 * s), (x + 14 * s, y - 50 * s), (x + 14 * s, y)], (110, 74, 54), seed + 'door', w=0.7, smooth=False)
+    L.blob((x + 8 * s, y - 24 * s), (2.5 * s, 2.5 * s), (220, 190, 100))
+    for wx in (-110, 70):
+        L.shape([(x + wx * s, y - 46 * s), (x + (wx + 36) * s, y - 46 * s), (x + (wx + 36) * s, y - 16 * s), (x + wx * s, y - 16 * s)], (120, 156, 174), seed + 'win' + str(wx), w=0.7, smooth=False, strength=0.35)
+        L.line([(x + (wx + 18) * s, y - 46 * s), (x + (wx + 18) * s, y - 16 * s)], 1.2, seed + 'mul' + str(wx))
+        for sh in (-12, 36):
+            L.shape([(x + (wx + sh) * s, y - 48 * s), (x + (wx + sh + 12) * s, y - 48 * s), (x + (wx + sh + 12) * s, y - 14 * s), (x + (wx + sh) * s, y - 14 * s)], (70, 120, 110), seed + 'sh' + str(wx) + str(sh), w=0.6, smooth=False)
+        L.shape([(x + (wx - 4) * s, y - 14 * s), (x + (wx + 40) * s, y - 14 * s), (x + (wx + 38) * s, y - 6 * s), (x + (wx - 2) * s, y - 6 * s)], (140, 96, 62), seed + 'fb' + str(wx), w=0.6, smooth=False)
+        flowers(L, x + (wx + 18) * s, y - 16 * s, s * 0.7, seed + 'fl' + str(wx), n=6)
+    # porch step + bucket
+    L.shape([(x - 30 * s, y + 2), (x + 26 * s, y + 2), (x + 26 * s, y + 8 * s), (x - 30 * s, y + 8 * s)], (170, 130, 96), seed + 'step', w=0.6, smooth=False)
+
+
+def sun(L, x, y, r):
+    pk.soft_glow(L.img, (x * L.d, y * L.d), r * 3.2 * L.d, (255, 240, 200), alpha=90)
+    pk.soft_glow(L.img, (x * L.d, y * L.d), r * 1.6 * L.d, (255, 246, 214), alpha=150)
+    L.blob((x, y), (r, r), (255, 250, 230))
+
+
+def haze(L, y, h, color=(250, 232, 210), alpha=110):
+    arr = np.asarray(L.img).astype(np.float32)
+    Y0, Y1 = int((y - h) * L.d), int((y + h) * L.d)
+    t = np.abs(np.linspace(-1, 1, Y1 - Y0))[:, None]
+    a = (1 - t) ** 1.5 * (alpha / 255)
+    seg = arr[Y0:Y1]
+    seg[:, :, :3] = seg[:, :, :3] * (1 - a[:, :, None]) + np.asarray(color, np.float32) * a[:, :, None]
+    arr[Y0:Y1] = seg
+    L.img = Image.fromarray(arr.astype(np.uint8), 'RGBA')
+
+
 def field_set():
     W, H = 2000, 1800
     hz = 860
     S = Layer(W, H)
-    sky(S, H, (120, 168, 212), (246, 226, 186))
-    for i, (x, y, s) in enumerate([(240, 220, 1.0), (760, 140, 0.8), (1280, 260, 1.15), (1760, 170, 0.9), (520, 420, 0.6), (1540, 430, 0.55)]):
+    sky(S, H, (112, 162, 212), (250, 228, 190))
+    sun(S, 1640, 300, 54)
+    for i, (x, y, s) in enumerate([(240, 220, 1.1), (760, 140, 0.9), (1240, 250, 1.25), (1820, 190, 0.9), (520, 440, 0.65), (1480, 470, 0.6), (980, 560, 0.45)]):
         cloud(S, x, y, s, f'fc{i}')
-    far_hills(S, hz, (156, 146, 180), 'fh1', amp=60)
-    far_hills(S, hz + 30, (178, 140, 140), 'fh2', amp=30)
+    far_hills(S, hz - 10, (150, 140, 182), 'fh1', amp=70)
+    haze(S, hz - 40, 60, alpha=80)
+    far_hills(S, hz + 30, (186, 142, 138), 'fh2', amp=34)
     meta = {'sky': S.save('field-sky')}
     L = Layer(W, H)
-    # distant red plain strip + trees on the horizon
-    L.region([(0, hz + 10), (W, hz + 10), (W, hz + 60), (0, hz + 60)], (206, 140, 98), 'plain', strength=0.05)
-    for i, x in enumerate([90, 330, 610, 1420, 1700, 1900]):
-        gum_tree(L, x, hz + 40, 0.42, f'ft{i}')
-    farmhouse(L, 1060, hz + 50, 0.95, 'house')
-    windmill(L, 1300, hz + 56, 0.9, 'wm')
-    wheat(L, 0, W, hz + 56, 1360, 'wheat', density=1.2)
-    fence(L, -20, W + 20, 1360, 1.2, 'fence')
-    # red dirt foreground where the cast stands
-    L.region([(0, 1350), (W, 1350), (W, H), (0, H)], (200, 118, 76), 'dirt', strength=0.1, tex=0.08, cell=120)
-    L.region([(0, 1350), (W, 1350), (W, 1390), (0, 1390)], (170, 96, 64), 'dirtedge', strength=0.05)
+    L.region([(0, hz + 10), (W, hz + 10), (W, hz + 70), (0, hz + 70)], (210, 144, 100), 'plain', strength=0.05)
+    for i, (x, sc) in enumerate([(80, 0.5), (300, 0.42), (1780, 0.48), (1930, 0.4)]):
+        gum_tree(L, x, hz + 46, sc, f'ft{i}')
+    big_farmhouse(L, 1120, hz + 78, 1.15, 'house')
+    windmill(L, 1480, hz + 82, 1.25, 'wm')
+    gum_tree(L, 640, hz + 70, 0.95, 'ftbig', leaf=(110, 138, 98))
+    gum_tree(L, 1660, hz + 74, 0.8, 'ftbig2', leaf=(118, 142, 100))
+    haze(L, hz + 30, 40, alpha=60)
+    wheat(L, 0, W, hz + 80, 1360, 'wheat', density=1.35)
+    haybale(L, 560, 1060, 1.0, 'hb1')
+    haybale(L, 1560, 1110, 1.2, 'hb2')
+    haybale(L, 1660, 1124, 0.9, 'hb3')
+    fence(L, -20, W + 20, 1360, 1.25, 'fence', step=110)
+    # dirt yard where the cast stands, a track running out to the gate
+    L.region([(0, 1350), (W, 1350), (W, H), (0, H)], (202, 120, 78), 'dirt', strength=0.12, tex=0.09, cell=120)
+    L.region([(0, 1350), (W, 1350), (W, 1392), (0, 1392)], (168, 96, 64), 'dirtedge', strength=0.05)
+    L.region([(940, 1356), (1060, 1356), (1240, H), (760, H)], (208, 130, 86), 'track', strength=0.06, tex=0.07)
+    for k in range(10):
+        yy = 1400 + k * 42
+        u = (yy - 1356) / (H - 1356)
+        L.line([(960 - 200 * u, yy), (972 - 200 * u, yy + 20)], 2.0, f'rutl{k}', color=(184, 116, 78))
+        L.line([(1040 + 220 * u, yy), (1052 + 220 * u, yy + 20)], 2.0, f'rutr{k}', color=(184, 116, 78))
+    cart(L, 1380, 1372, 1.15, 'cart')
     tuft_r = pk.rng('ft')
-    for i in range(40):
+    for i in range(46):
         x = tuft_r.uniform(0, W)
         y = tuft_r.uniform(1400, H - 10)
-        tuft(L, x, y, 0.8 + (y - 1400) / 400, f'tu{i}')
-    stones(L, 0, W, 1400, H, 70, 'st')
+        if 780 < x < 1240 and y > 1420:
+            continue
+        tuft(L, x, y, 0.8 + (y - 1400) / 360, f'tu{i}')
+    for i in range(14):
+        x = tuft_r.uniform(0, W)
+        flowers(L, x, 1372 + tuft_r.uniform(0, 14), 1.0, f'fw{i}', n=5)
+    for i in range(8):
+        x = tuft_r.uniform(0, W)
+        y = tuft_r.uniform(1500, H - 20)
+        flowers(L, x, y, 1.4, f'fwn{i}', n=4)
+    stones(L, 0, W, 1400, H, 80, 'st')
     meta['land'] = L.save('field-land')
     meta['horizon'] = hz
     meta['stand_y'] = 1560

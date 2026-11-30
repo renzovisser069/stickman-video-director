@@ -19,7 +19,7 @@
    "sprites": {
     "body": {
      "path": "front/body.png",
-     "sha256": "737c2eea6895b82ed39084c1bb1884060a1b6477e25113ee8d741fb22b6026c1",
+     "sha256": "bece226b6984f2610a1f904b1c5e1526fc39f34eb247d0add848adc5f3b5e2a4",
      "image_to_local": [
       [
        0.3333333333333333,
@@ -40,7 +40,7 @@
     },
     "head": {
      "path": "front/head.png",
-     "sha256": "e59ebeeecc35dbaa3ed826ab21f73427b0b46abe53a4a906f22b2d01398ee583",
+     "sha256": "28e192350e5fa608cb01190013574d333fec85ee245ca8b945385ba263b5054a",
      "image_to_local": [
       [
        0.3333333333333333,
@@ -62,7 +62,7 @@
     "heads": {
      "serious": {
       "path": "front/head-serious.png",
-      "sha256": "6ac60e42c0f25338ddf9cb25a12793c24615af2da73d5b746d304d5857333c29",
+      "sha256": "3c9400141672b7516eda173e543aa3c64ea158524276e0efd47423b98b75b385",
       "image_to_local": [
        [
         0.3333333333333333,
@@ -83,7 +83,7 @@
      },
      "shock": {
       "path": "front/head-shock.png",
-      "sha256": "fe023d0381079b08940a1473a4eda91125c9e3729cd751c8203732b519ae4610",
+      "sha256": "e92bd74a58e2876e5a4280184e79fe87e55b8a72e4d5442962e8d8f0d99376f1",
       "image_to_local": [
        [
         0.3333333333333333,
@@ -104,7 +104,7 @@
      },
      "grin": {
       "path": "front/head-grin.png",
-      "sha256": "1a8e0fafaa16807dc14945ecdf03a012c3dd9f6b68bfb5671856cbe48222c7c4",
+      "sha256": "9b0f2491603f71726eae3024cfc591baff4a3adb4b379c2429fba7c72da24c68",
       "image_to_local": [
        [
         0.3333333333333333,
@@ -125,7 +125,7 @@
      },
      "deadpan": {
       "path": "front/head-deadpan.png",
-      "sha256": "81496ef5ad34f6cba9010779258c3d612fd849e3d5a5b2e22fd3d84c026fe214",
+      "sha256": "584fdb517821764b4a98e3d8975b43ccd4e2fcd822822e2a0e21488fc6916a47",
       "image_to_local": [
        [
         0.3333333333333333,
@@ -195,7 +195,7 @@
      },
      "cuff": {
       "path": "front/cuff-left.png",
-      "sha256": "3a855c7c624e7d5b4e29aa146cbb8103223eb5d77042b25696324f51bfb3659a",
+      "sha256": "f10c0e83b4fe0567fdf8832880d6f102c805bd8e710b7b5f9d8061e2adf7310d",
       "image_to_local": [
        [
         0.3333333333333333,
@@ -285,7 +285,7 @@
      },
      "cuff": {
       "path": "front/cuff-right.png",
-      "sha256": "1af39e20f3646cb24054fd0eb118cb2be274dfce104113d79a87b705c7f82528",
+      "sha256": "e2d0c5d977dbf9a80f377003b746ba47c73be41b1af6b571d8959906988b4f9c",
       "image_to_local": [
        [
         0.3333333333333333,
@@ -417,7 +417,7 @@
    "sprites": {
     "body": {
      "path": "three_quarter/body.png",
-     "sha256": "11ec4fefb2e875d460ccdb886078274f21871026381930c58fcff38e804a67d8",
+     "sha256": "adb222fe76443c6270c69f5718496d5400701b7645a5c6ee2b29159a000fc7ce",
      "image_to_local": [
       [
        0.3333333333333333,
@@ -438,7 +438,7 @@
     },
     "head": {
      "path": "three_quarter/head.png",
-     "sha256": "55520bc5d27f771bcd3378544b798a92b43b003c7557d18669503953bc1b8dc9",
+     "sha256": "fc3c8105d27a99b3dc6db3aff199326c7565c041bf2641fe81109dd8a549d46b",
      "image_to_local": [
       [
        0.3333333333333333,
@@ -460,7 +460,7 @@
     "heads": {
      "serious": {
       "path": "three_quarter/head-serious.png",
-      "sha256": "30fe8462b33e6e2d9f24ebca0db574dd60637e4ec5d7c61ae6861c5a1bd6efc7",
+      "sha256": "4eab3681edcd8c7adb684fd8857a872cc262cb4d1070681dce594678490b4db3",
       "image_to_local": [
        [
         0.3333333333333333,
@@ -481,7 +481,7 @@
      },
      "shock": {
       "path": "three_quarter/head-shock.png",
-      "sha256": "23a8e090eb61231ead1c1432fe337fe590c628fc76907080a04a30b92c5d6aaf",
+      "sha256": "29c12c78796c20861d42998d317a30864a1d2721d9029c7338766c5b8d229530",
       "image_to_local": [
        [
         0.3333333333333333,
@@ -502,7 +502,7 @@
      },
      "grin": {
       "path": "three_quarter/head-grin.png",
-      "sha256": "f24de7eab68486f1df35b4b4c9be1bf22796aeb949ecee68b0f50d470405d798",
+      "sha256": "9086fcf9eb9f4e9b78d79051cb705f71cca635dfc8554a975645183af6aa8089",
       "image_to_local": [
        [
         0.3333333333333333,
@@ -523,7 +523,7 @@
      },
      "deadpan": {
       "path": "three_quarter/head-deadpan.png",
-      "sha256": "c49046a8d6389eb22bab1bdf17b5b3cf18b72f80c20da45d3e6a7836c62c0411",
+      "sha256": "2e14c022e76f638659b41233726e6ae6bab5a02edbdbd2db5fc73dd6bcdc58c2",
       "image_to_local": [
        [
         0.3333333333333333,
@@ -593,7 +593,7 @@
      },
      "cuff": {
       "path": "three_quarter/cuff-left.png",
-      "sha256": "ffb5ea220b960efc303bb70148dc3c0dff75f2af99a38a9f1dda76b28f0169f8",
+      "sha256": "8996c4c71586470b8e7d979d012c42fbee67c389ebbac318d311c3f8c0961ac9",
       "image_to_local": [
        [
         0.3333333333333333,
@@ -683,7 +683,7 @@
      },
      "cuff": {
       "path": "three_quarter/cuff-right.png",
-      "sha256": "8ba995d495f71d6c70632ceb4f225226ad7c8c53d9c2c4be19dfd861f2ab79ab",
+      "sha256": "1b64daaa86fca1df2d3fe25e778f851787d10e5c6e4c592eb7cb25d76472eaac",
       "image_to_local": [
        [
         0.3333333333333333,

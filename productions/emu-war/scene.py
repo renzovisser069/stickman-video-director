@@ -154,18 +154,18 @@ def rnd(seed):
 # Each shot returns (bg, fg_or_None, actors). lt = time since shot start.
 
 def s01_hook(ctx, t, lt, i, first, k):
-    cam = tuple(L.keys(lt, [(0, (1000, 1150, 1.0)), (3.48, (1010, 1140, 1.1))]))
+    cam = tuple(L.keys(lt, [(0, (1000, 1160, 1.0)), (3.48, (1010, 1150, 1.08))]))
     sx, sy = shake(lt, [0.02], 5)
     K = Kmat(k, dx=sx, dy=sy)
     bg = L.canvas((int(NW * k), int(NH * k)), (0, 0, 0, 255))
     cam_layers(bg, K, 'field', [('sky', 0.35), ('land', 1.0)], cam, ref=(1000, 1150))
-    s = 1.28 * cam[2]
-    feet = W2S(cam, (900, 1560))
+    s = 1.55 * cam[2]
+    feet = W2S(cam, (935, 1640))
     lean = math.radians(-2.0) * L.ease((lt - 1.4) / 0.4) + math.radians(1.2) * math.sin(lt * 2.4)
     M = place(feet[0], feet[1], s, rot=lean)
     # gun on tripod to his right; hand pats the pan magazine
-    gs = 0.72 * s
-    pan_local = np.array([165.0, -145.0])
+    gs = 0.6 * s
+    pan_local = np.array([150.0, -125.0])
     gx, gy = local_pt(place(feet[0], feet[1], s), pan_local)
     gun_origin = (gx + 64 * gs, feet[1] - 65 * gs)
     L.ellipse(bg, (feet[0] + 150 * s, feet[1] + 4), (190 * s, 16 * s), (120, 60, 40), K, alpha=0.25, blur=6)
@@ -752,6 +752,7 @@ def render(t, ctx):
             break
     first = i == int(round(a * FPS))
     bg, fg, actors = fn(ctx, t, t - a, i, first, k)
+    L.bloom(bg, None)
     bg8 = L.to_rgba8(bg)
     kwargs = {}
     if fg is not None:

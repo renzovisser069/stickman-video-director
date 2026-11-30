@@ -19,7 +19,7 @@
    "sprites": {
     "body": {
      "path": "front/body.png",
-     "sha256": "f67c6b71cbd4ca5b4b82a2e7bb550d7e998282f23ce4ab024018af0f1fe8b360",
+     "sha256": "f890141c0d3283ad5cf75e6eea064d52c369d214a4ded495056e230d8f547e41",
      "image_to_local": [
       [
        0.3333333333333333,
@@ -40,7 +40,7 @@
     },
     "head": {
      "path": "front/head.png",
-     "sha256": "952a028ea71db8a6ab865cf029e42320e0d806a542d61081fdc05c7cbc6e73d1",
+     "sha256": "6171f8d454922d238bfdbfc92dcc3020a45c08fc5ba1913918276173ff6bbbd6",
      "image_to_local": [
       [
        0.3333333333333333,
@@ -62,7 +62,7 @@
     "heads": {
      "deadpan": {
       "path": "front/head-deadpan.png",
-      "sha256": "b5e9cf9663563017011a55aa4dca599ee63060ac5a0d13c262ffcc740cb1b4f0",
+      "sha256": "9f095effb5e165674ab313f3643d4041d574046c913b21e613dd4395583dacf4",
       "image_to_local": [
        [
         0.3333333333333333,
@@ -83,7 +83,7 @@
      },
      "smug": {
       "path": "front/head-smug.png",
-      "sha256": "13d306cbf23ac3947a10fceff7a22652b66f6c8cc2794199ee13f58c73cc3a54",
+      "sha256": "7b791145b84526240d65253f280c554ea277d1382ddaf36a01bf1479aa527586",
       "image_to_local": [
        [
         0.3333333333333333,
@@ -153,7 +153,7 @@
      },
      "cuff": {
       "path": "front/cuff-left.png",
-      "sha256": "34a8e15cafb1007a119adca28e91bb13b657a5a7476fa6e3a25c64cfa7bd18ad",
+      "sha256": "e1d28e3c936803986fa70b6a6a547b2a275d39413ea15d05fb37d3ddc6f8d824",
       "image_to_local": [
        [
         0.3333333333333333,
@@ -243,7 +243,7 @@
      },
      "cuff": {
       "path": "front/cuff-right.png",
-      "sha256": "a3b53ba8e87de15c92f5ca38341cb9c205a2b9bbeb844a13d42f777f1fedf80e",
+      "sha256": "199832a042a242cb9f8d43120479e1a8340f245aa1b5855c04a8c11f1bda0025",
       "image_to_local": [
        [
         0.3333333333333333,

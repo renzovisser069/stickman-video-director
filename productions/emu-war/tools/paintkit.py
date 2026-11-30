@@ -11,7 +11,7 @@ import numpy as np
 import cv2
 from PIL import Image, ImageDraw, ImageFilter
 
-INK = (52, 36, 38)
+INK = (46, 31, 33)
 SKIN = (251, 247, 241)
 
 
@@ -114,10 +114,23 @@ def shaded_fill(size, mask, color, seed, light=(-0.6, -0.8), strength=0.16, tex=
     grad = np.clip(grad, -1.4, 1.4) / 1.4
     n = value_noise(w, h, cell, seed) - 0.5
     n2 = value_noise(w, h, max(3, cell // 8), str(seed) + 'g', 2) - 0.5
+    # directional brush streaks: noise stretched along the light direction
+    sw, sh = max(2, w // 2), max(2, h // 14)
+    streak = np.asarray(Image.fromarray((rng(str(seed) + 'st').random((sh, sw)) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC), np.float32) / 255 - 0.5
     dist = cv2.distanceTransform((m > 0.5).astype(np.uint8), cv2.DIST_L2, 5)
     rimf = np.clip(1 - dist / max(1, rim_px), 0, 1) ** 1.6
-    shade = 1 + grad * strength + n * tex * 2 + n2 * tex - rimf * rim
-    rgb = np.clip(np.asarray(color, np.float32)[None, None, :] * shade[:, :, None], 0, 255)
+    base = np.asarray(color, np.float32)
+    # painted two-tone light: warm lit side, cool violet shadow side, soft core
+    lit = np.clip(base * 1.07 + np.array([10, 7, -2]), 0, 255)
+    shadow = np.clip(base * 0.80 + np.array([-6, -6, 10]), 0, 255)
+    u = np.clip(0.5 + grad * (0.5 + strength * 2.2), 0, 1)
+    u = u * u * (3 - 2 * u)
+    tone = min(1.0, strength * 4.5)
+    two = shadow[None, None, :] * (1 - u[:, :, None]) + lit[None, None, :] * u[:, :, None]
+    flat = base[None, None, :] * (1 + grad * strength)[:, :, None]
+    rgb = flat * (1 - tone) + two * tone
+    mod = 1 + n * tex * 2 + n2 * tex + streak * tex * 0.9 - rimf * rim
+    rgb = np.clip(rgb * mod[:, :, None], 0, 255)
     out = np.dstack([rgb, m * 255]).astype(np.uint8)
     return Image.fromarray(out, 'RGBA')
 

@@ -1,0 +1,36 @@
+{
+  "schema": "b6-character-registry/1",
+  "actors": [
+    {
+      "id": "major",
+      "package": "characters/major",
+      "views": [
+        "front",
+        "three_quarter"
+      ]
+    },
+    {
+      "id": "gunner",
+      "package": "characters/gunner",
+      "views": [
+        "front",
+        "three_quarter"
+      ]
+    },
+    {
+      "id": "loader",
+      "package": "characters/loader",
+      "views": [
+        "front"
+      ]
+    },
+    {
+      "id": "farmer",
+      "package": "characters/farmer",
+      "views": [
+        "front"
+      ]
+    }
+  ],
+  "rigid_cast": []
+}

@@ -1,0 +1,112 @@
+{
+ "field": {
+  "sky": {
+   "world_size": [
+    2000,
+    1800
+   ],
+   "density": 1.5
+  },
+  "land": {
+   "world_size": [
+    2000,
+    1800
+   ],
+   "density": 1.5
+  },
+  "horizon": 860,
+  "stand_y": 1560
+ },
+ "outback": {
+  "sky": {
+   "world_size": [
+    2400,
+    1800
+   ],
+   "density": 1.5
+  },
+  "mid": {
+   "world_size": [
+    2400,
+    1800
+   ],
+   "density": 1.5
+  },
+  "ground": {
+   "world_size": [
+    2400,
+    1800
+   ],
+   "density": 1.5
+  },
+  "horizon": 900,
+  "road_y": 1540,
+  "tile_w": 2400
+ },
+ "dam": {
+  "sky": {
+   "world_size": [
+    1600,
+    1800
+   ],
+   "density": 1.5
+  },
+  "land": {
+   "world_size": [
+    1600,
+    1800
+   ],
+   "density": 1.5
+  },
+  "fg_bush": {
+   "world_size": [
+    1600,
+    1800
+   ],
+   "density": 1.5
+  },
+  "horizon": 820
+ },
+ "tent": {
+  "land": {
+   "world_size": [
+    1200,
+    1600
+   ],
+   "density": 1.5
+  },
+  "horizon": null
+ },
+ "battle": {
+  "sky": {
+   "world_size": [
+    1200,
+    1800
+   ],
+   "density": 1.5
+  },
+  "land": {
+   "world_size": [
+    1200,
+    1800
+   ],
+   "density": 1.5
+  }
+ },
+ "sunset": {
+  "sky": {
+   "world_size": [
+    1200,
+    1800
+   ],
+   "density": 1.5
+  },
+  "land": {
+   "world_size": [
+    1200,
+    1800
+   ],
+   "density": 1.5
+  }
+ }
+}

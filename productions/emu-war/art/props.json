@@ -1,0 +1,811 @@
+{
+ "emu-stand-smug": {
+  "box": [
+   -170,
+   -600,
+   260,
+   40
+  ],
+  "density": 2,
+  "anchors": {
+   "hip": [
+    0,
+    -205
+   ],
+   "head": [
+    86,
+    -486
+   ],
+   "ground": [
+    0,
+    0
+   ]
+  }
+ },
+ "emu-stand-deadpan": {
+  "box": [
+   -170,
+   -600,
+   260,
+   40
+  ],
+  "density": 2,
+  "anchors": {
+   "hip": [
+    0,
+    -205
+   ],
+   "head": [
+    86,
+    -486
+   ],
+   "ground": [
+    0,
+    0
+   ]
+  }
+ },
+ "emu-stand-shock": {
+  "box": [
+   -170,
+   -600,
+   260,
+   40
+  ],
+  "density": 2,
+  "anchors": {
+   "hip": [
+    0,
+    -205
+   ],
+   "head": [
+    86,
+    -486
+   ],
+   "ground": [
+    0,
+    0
+   ]
+  }
+ },
+ "emu-stand-proud": {
+  "box": [
+   -170,
+   -600,
+   260,
+   40
+  ],
+  "density": 2,
+  "anchors": {
+   "hip": [
+    0,
+    -205
+   ],
+   "head": [
+    86,
+    -486
+   ],
+   "ground": [
+    0,
+    0
+   ]
+  }
+ },
+ "emu-look-smug": {
+  "box": [
+   -170,
+   -600,
+   260,
+   40
+  ],
+  "density": 2,
+  "anchors": {
+   "hip": [
+    0,
+    -205
+   ],
+   "head": [
+    86,
+    -486
+   ],
+   "ground": [
+    0,
+    0
+   ]
+  }
+ },
+ "emu-look-deadpan": {
+  "box": [
+   -170,
+   -600,
+   260,
+   40
+  ],
+  "density": 2,
+  "anchors": {
+   "hip": [
+    0,
+    -205
+   ],
+   "head": [
+    86,
+    -486
+   ],
+   "ground": [
+    0,
+    0
+   ]
+  }
+ },
+ "emu-look-proud": {
+  "box": [
+   -170,
+   -600,
+   260,
+   40
+  ],
+  "density": 2,
+  "anchors": {
+   "hip": [
+    0,
+    -205
+   ],
+   "head": [
+    86,
+    -486
+   ],
+   "ground": [
+    0,
+    0
+   ]
+  }
+ },
+ "emu-peck-smug": {
+  "box": [
+   -170,
+   -600,
+   260,
+   40
+  ],
+  "density": 2,
+  "anchors": {
+   "hip": [
+    0,
+    -205
+   ],
+   "head": [
+    150,
+    -96
+   ],
+   "ground": [
+    0,
+    0
+   ]
+  }
+ },
+ "emu-peck-deadpan": {
+  "box": [
+   -170,
+   -600,
+   260,
+   40
+  ],
+  "density": 2,
+  "anchors": {
+   "hip": [
+    0,
+    -205
+   ],
+   "head": [
+    150,
+    -96
+   ],
+   "ground": [
+    0,
+    0
+   ]
+  }
+ },
+ "emu-peck-shock": {
+  "box": [
+   -170,
+   -600,
+   260,
+   40
+  ],
+  "density": 2,
+  "anchors": {
+   "hip": [
+    0,
+    -205
+   ],
+   "head": [
+    150,
+    -96
+   ],
+   "ground": [
+    0,
+    0
+   ]
+  }
+ },
+ "emu-peck-proud": {
+  "box": [
+   -170,
+   -600,
+   260,
+   40
+  ],
+  "density": 2,
+  "anchors": {
+   "hip": [
+    0,
+    -205
+   ],
+   "head": [
+    150,
+    -96
+   ],
+   "ground": [
+    0,
+    0
+   ]
+  }
+ },
+ "emu-run-smug": {
+  "box": [
+   -170,
+   -600,
+   260,
+   40
+  ],
+  "density": 2,
+  "anchors": {
+   "hip": [
+    0,
+    -205
+   ],
+   "head": [
+    162,
+    -404
+   ],
+   "ground": [
+    0,
+    0
+   ]
+  }
+ },
+ "emu-run-deadpan": {
+  "box": [
+   -170,
+   -600,
+   260,
+   40
+  ],
+  "density": 2,
+  "anchors": {
+   "hip": [
+    0,
+    -205
+   ],
+   "head": [
+    162,
+    -404
+   ],
+   "ground": [
+    0,
+    0
+   ]
+  }
+ },
+ "emu-run-shock": {
+  "box": [
+   -170,
+   -600,
+   260,
+   40
+  ],
+  "density": 2,
+  "anchors": {
+   "hip": [
+    0,
+    -205
+   ],
+   "head": [
+    162,
+    -404
+   ],
+   "ground": [
+    0,
+    0
+   ]
+  }
+ },
+ "emu-run-proud": {
+  "box": [
+   -170,
+   -600,
+   260,
+   40
+  ],
+  "density": 2,
+  "anchors": {
+   "hip": [
+    0,
+    -205
+   ],
+   "head": [
+    162,
+    -404
+   ],
+   "ground": [
+    0,
+    0
+   ]
+  }
+ },
+ "emu-sit-smug": {
+  "box": [
+   -170,
+   -600,
+   260,
+   40
+  ],
+  "density": 2,
+  "anchors": {
+   "hip": [
+    0,
+    -120
+   ],
+   "head": [
+    74,
+    -374
+   ],
+   "ground": [
+    0,
+    0
+   ]
+  }
+ },
+ "emu-sit-deadpan": {
+  "box": [
+   -170,
+   -600,
+   260,
+   40
+  ],
+  "density": 2,
+  "anchors": {
+   "hip": [
+    0,
+    -120
+   ],
+   "head": [
+    74,
+    -374
+   ],
+   "ground": [
+    0,
+    0
+   ]
+  }
+ },
+ "emu-sit-shock": {
+  "box": [
+   -170,
+   -600,
+   260,
+   40
+  ],
+  "density": 2,
+  "anchors": {
+   "hip": [
+    0,
+    -120
+   ],
+   "head": [
+    74,
+    -374
+   ],
+   "ground": [
+    0,
+    0
+   ]
+  }
+ },
+ "emu-sit-proud": {
+  "box": [
+   -170,
+   -600,
+   260,
+   40
+  ],
+  "density": 2,
+  "anchors": {
+   "hip": [
+    0,
+    -120
+   ],
+   "head": [
+    74,
+    -374
+   ],
+   "ground": [
+    0,
+    0
+   ]
+  }
+ },
+ "emu-tank-head": {
+  "box": [
+   -80,
+   -120,
+   120,
+   40
+  ],
+  "density": 2,
+  "anchors": {
+   "neck_base": [
+    0,
+    30
+   ]
+  }
+ },
+ "lewis-plain": {
+  "box": [
+   -260,
+   -260,
+   280,
+   80
+  ],
+  "density": 2,
+  "anchors": {
+   "grip": [
+    -78,
+    -64
+   ],
+   "stock": [
+    -170,
+    -88
+   ],
+   "barrel_mid": [
+    80,
+    -102
+   ],
+   "muzzle": [
+    258,
+    -99
+   ],
+   "mount": [
+    -8,
+    -70
+   ],
+   "pan": [
+    -64,
+    -136
+   ]
+  }
+ },
+ "bush-big": {
+  "box": [
+   -300,
+   -260,
+   300,
+   40
+  ],
+  "density": 2,
+  "anchors": {}
+ },
+ "lewis-tripod": {
+  "box": [
+   -260,
+   -260,
+   280,
+   80
+  ],
+  "density": 2,
+  "anchors": {
+   "grip": [
+    -78,
+    -64
+   ],
+   "stock": [
+    -170,
+    -88
+   ],
+   "barrel_mid": [
+    80,
+    -102
+   ],
+   "muzzle": [
+    258,
+    -99
+   ],
+   "mount": [
+    -8,
+    -70
+   ],
+   "pan": [
+    -64,
+    -136
+   ]
+  }
+ },
+ "lewis-post": {
+  "box": [
+   -260,
+   -260,
+   280,
+   80
+  ],
+  "density": 2,
+  "anchors": {
+   "grip": [
+    -78,
+    -64
+   ],
+   "stock": [
+    -170,
+    -88
+   ],
+   "barrel_mid": [
+    80,
+    -102
+   ],
+   "muzzle": [
+    258,
+    -99
+   ],
+   "mount": [
+    -8,
+    -70
+   ],
+   "pan": [
+    -64,
+    -136
+   ]
+  }
+ },
+ "lewis-bipod": {
+  "box": [
+   -260,
+   -260,
+   280,
+   80
+  ],
+  "density": 2,
+  "anchors": {
+   "grip": [
+    -78,
+    -64
+   ],
+   "stock": [
+    -170,
+    -88
+   ],
+   "barrel_mid": [
+    80,
+    -102
+   ],
+   "muzzle": [
+    258,
+    -99
+   ],
+   "mount": [
+    -8,
+    -70
+   ],
+   "pan": [
+    -64,
+    -136
+   ]
+  }
+ },
+ "crate": {
+  "box": [
+   -80,
+   -100,
+   80,
+   4
+  ],
+  "density": 2,
+  "anchors": {
+   "base": [
+    0,
+    0
+   ]
+  }
+ },
+ "truck": {
+  "box": [
+   -330,
+   -250,
+   360,
+   30
+  ],
+  "density": 2,
+  "anchors": {
+   "wheel_back": [
+    -200,
+    -46
+   ],
+   "wheel_front": [
+    250,
+    -46
+   ],
+   "bed_top": [
+    -130,
+    -96
+   ],
+   "gun_post": [
+    -60,
+    -96
+   ],
+   "ground": [
+    0,
+    0
+   ]
+  }
+ },
+ "wheel": {
+  "box": [
+   -50,
+   -50,
+   50,
+   50
+  ],
+  "density": 2,
+  "anchors": {}
+ },
+ "tank": {
+  "box": [
+   -280,
+   -300,
+   300,
+   20
+  ],
+  "density": 2,
+  "anchors": {
+   "hatch": [
+    6,
+    -232
+   ],
+   "muzzle": [
+    252,
+    -193
+   ],
+   "ground": [
+    0,
+    0
+   ]
+  }
+ },
+ "sacks": {
+  "box": [
+   -200,
+   -230,
+   200,
+   8
+  ],
+  "density": 2,
+  "anchors": {
+   "top": [
+    0,
+    -254
+   ],
+   "ground": [
+    0,
+    0
+   ]
+  }
+ },
+ "desk": {
+  "box": [
+   -330,
+   -250,
+   330,
+   230
+  ],
+  "density": 2,
+  "anchors": {
+   "write": [
+    20,
+    -126
+   ],
+   "paper": [
+    20,
+    -128
+   ]
+  }
+ },
+ "report": {
+  "box": [
+   -60,
+   -40,
+   60,
+   40
+  ],
+  "density": 2,
+  "anchors": {}
+ },
+ "sign-50": {
+  "box": [
+   -80,
+   -300,
+   80,
+   8
+  ],
+  "density": 2,
+  "anchors": {}
+ },
+ "feather": {
+  "box": [
+   -30,
+   -60,
+   30,
+   60
+  ],
+  "density": 2,
+  "anchors": {}
+ },
+ "card-click": {
+  "box": [
+   -170,
+   -70,
+   170,
+   70
+  ],
+  "density": 2,
+  "anchors": {}
+ },
+ "card-10000": {
+  "box": [
+   -170,
+   -70,
+   170,
+   70
+  ],
+  "density": 2,
+  "anchors": {}
+ },
+ "card-1932": {
+  "box": [
+   -170,
+   -70,
+   170,
+   70
+  ],
+  "density": 2,
+  "anchors": {}
+ },
+ "card-ping": {
+  "box": [
+   -170,
+   -70,
+   170,
+   70
+  ],
+  "density": 2,
+  "anchors": {}
+ },
+ "puff-dust": {
+  "box": [
+   -80,
+   -80,
+   80,
+   80
+  ],
+  "density": 2,
+  "anchors": {}
+ },
+ "puff-smoke": {
+  "box": [
+   -80,
+   -80,
+   80,
+   80
+  ],
+  "density": 2,
+  "anchors": {}
+ }
+}

@@ -1,0 +1,827 @@
+{
+ "schema": "b6-puppet/1",
+ "binding_version": 2,
+ "character_id": "major",
+ "display_name": "Major Meredith",
+ "coordinate_system": {
+  "feet_origin": [
+   0,
+   0
+  ],
+  "x": "right",
+  "y": "down",
+  "units": "local painted stage pixels",
+  "body_origin": "fixed pelvis with separately world-planted ankles"
+ },
+ "views": {
+  "front": {
+   "facing": "forward",
+   "sprites": {
+    "body": {
+     "path": "front/body.png",
+     "sha256": "bece226b6984f2610a1f904b1c5e1526fc39f34eb247d0add848adc5f3b5e2a4",
+     "image_to_local": [
+      [
+       0.3333333333333333,
+       0,
+       -125
+      ],
+      [
+       0,
+       0.3333333333333333,
+       -265
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "head": {
+     "path": "front/head.png",
+     "sha256": "28e192350e5fa608cb01190013574d333fec85ee245ca8b945385ba263b5054a",
+     "image_to_local": [
+      [
+       0.3333333333333333,
+       0,
+       -150
+      ],
+      [
+       0,
+       0.3333333333333333,
+       -455
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "heads": {
+     "serious": {
+      "path": "front/head-serious.png",
+      "sha256": "3c9400141672b7516eda173e543aa3c64ea158524276e0efd47423b98b75b385",
+      "image_to_local": [
+       [
+        0.3333333333333333,
+        0,
+        -150
+       ],
+       [
+        0,
+        0.3333333333333333,
+        -455
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     },
+     "shock": {
+      "path": "front/head-shock.png",
+      "sha256": "e92bd74a58e2876e5a4280184e79fe87e55b8a72e4d5442962e8d8f0d99376f1",
+      "image_to_local": [
+       [
+        0.3333333333333333,
+        0,
+        -150
+       ],
+       [
+        0,
+        0.3333333333333333,
+        -455
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     },
+     "grin": {
+      "path": "front/head-grin.png",
+      "sha256": "9b0f2491603f71726eae3024cfc591baff4a3adb4b379c2429fba7c72da24c68",
+      "image_to_local": [
+       [
+        0.3333333333333333,
+        0,
+        -150
+       ],
+       [
+        0,
+        0.3333333333333333,
+        -455
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     },
+     "deadpan": {
+      "path": "front/head-deadpan.png",
+      "sha256": "584fdb517821764b4a98e3d8975b43ccd4e2fcd822822e2a0e21488fc6916a47",
+      "image_to_local": [
+       [
+        0.3333333333333333,
+        0,
+        -150
+       ],
+       [
+        0,
+        0.3333333333333333,
+        -455
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   },
+   "arms": {
+    "left": {
+     "socket": [
+      -79.23367077982111,
+      -188.36391554614414
+     ],
+     "exit_normal": [
+      -0.4383711467890775,
+      0.8987940462991669
+     ],
+     "exit_center": [
+      -81.4255265137665,
+      -183.8699453146483
+     ],
+     "outlet_segment": [
+      [
+       -90.93476752361168,
+       -188.50791204767674
+      ],
+      [
+       -71.91628550392132,
+       -179.23197858161987
+      ]
+     ],
+     "cuff_depth": 5,
+     "lengths": [
+      60,
+      58
+     ],
+     "pole": 1,
+     "upper_angle_range_deg": [
+      30.000000000000014,
+      202.0
+     ],
+     "elbow_bend_range_deg": [
+      3,
+      125
+     ],
+     "max_ik_offset": 95,
+     "ink_width": 4.6,
+     "hand_radius": 9.0,
+     "depth": "near",
+     "layer": "front",
+     "ink_path": {
+      "mode": "continuous",
+      "sag": 5
+     },
+     "cuff": {
+      "path": "front/cuff-left.png",
+      "sha256": "f10c0e83b4fe0567fdf8832880d6f102c805bd8e710b7b5f9d8061e2adf7310d",
+      "image_to_local": [
+       [
+        0.3333333333333333,
+        0,
+        -125
+       ],
+       [
+        0,
+        0.3333333333333333,
+        -265
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     },
+     "poses": {
+      "rest": [
+       100,
+       6
+      ],
+      "reach": [
+       165,
+       22
+      ],
+      "offer": [
+       196,
+       14
+      ],
+      "receive": [
+       76,
+       28
+      ],
+      "retract": [
+       112,
+       40
+      ]
+     }
+    },
+    "right": {
+     "socket": [
+      79.23367077982111,
+      -188.36391554614414
+     ],
+     "exit_normal": [
+      0.43837114678907746,
+      0.898794046299167
+     ],
+     "exit_center": [
+      81.4255265137665,
+      -183.8699453146483
+     ],
+     "outlet_segment": [
+      [
+       71.91628550392132,
+       -179.23197858161987
+      ],
+      [
+       90.93476752361168,
+       -188.50791204767674
+      ]
+     ],
+     "cuff_depth": 5,
+     "lengths": [
+      60,
+      58
+     ],
+     "pole": -1,
+     "upper_angle_range_deg": [
+      -22.0,
+      150.0
+     ],
+     "elbow_bend_range_deg": [
+      3,
+      125
+     ],
+     "max_ik_offset": 95,
+     "ink_width": 4.6,
+     "hand_radius": 9.0,
+     "depth": "near",
+     "layer": "front",
+     "ink_path": {
+      "mode": "continuous",
+      "sag": 5
+     },
+     "cuff": {
+      "path": "front/cuff-right.png",
+      "sha256": "e2d0c5d977dbf9a80f377003b746ba47c73be41b1af6b571d8959906988b4f9c",
+      "image_to_local": [
+       [
+        0.3333333333333333,
+        0,
+        -125
+       ],
+       [
+        0,
+        0.3333333333333333,
+        -265
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     },
+     "poses": {
+      "rest": [
+       80,
+       6
+      ],
+      "reach": [
+       15,
+       22
+      ],
+      "offer": [
+       -16,
+       14
+      ],
+      "receive": [
+       104,
+       28
+      ],
+      "retract": [
+       68,
+       40
+      ]
+     }
+    }
+   },
+   "legs": {
+    "left": {
+     "hip": [
+      -18,
+      -104
+     ],
+     "ankle": [
+      -20,
+      -9
+     ],
+     "ink_width": 4.6,
+     "foot_size": [
+      17,
+      8
+     ],
+     "foot_forward": 1,
+     "plant_y": 0
+    },
+    "right": {
+     "hip": [
+      18,
+      -104
+     ],
+     "ankle": [
+      21,
+      -9
+     ],
+     "ink_width": 4.6,
+     "foot_size": [
+      17,
+      8
+     ],
+     "foot_forward": 1,
+     "plant_y": 0
+    }
+   },
+   "ink_color": "#3a2a2a",
+   "arm_depth_order": [
+    "left",
+    "right"
+   ],
+   "head_anchor": [
+    0,
+    -222.0
+   ],
+   "neck_attachment": {
+    "mount_polygon": [
+     [
+      -13,
+      -244
+     ],
+     [
+      13,
+      -244
+     ],
+     [
+      13,
+      -232
+     ],
+     [
+      -13,
+      -232
+     ]
+    ],
+    "min_overlap_fraction": 0.8,
+    "min_overlap_thickness": 4.0
+   },
+   "metadata": {
+    "head": {
+     "head_center": [
+      0.0,
+      -298.0
+     ],
+     "head_width": 190.0
+    },
+    "limb_weight": {
+     "arm_ink_local": 4.6,
+     "hand_radius_local": 9.0,
+     "head_width_local": 190.0,
+     "ratio_ink_to_head": 0.02421052631578947,
+     "sample1_measure": "Sample 1 portrait t=1.0s: head ~245px wide, arm stroke ~6px, hand radius ~12px (ratio ~0.025 / 0.049)"
+    }
+   }
+  },
+  "three_quarter": {
+   "facing": "three_quarter_screen_right",
+   "sprites": {
+    "body": {
+     "path": "three_quarter/body.png",
+     "sha256": "adb222fe76443c6270c69f5718496d5400701b7645a5c6ee2b29159a000fc7ce",
+     "image_to_local": [
+      [
+       0.3333333333333333,
+       0,
+       -125
+      ],
+      [
+       0,
+       0.3333333333333333,
+       -265
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "head": {
+     "path": "three_quarter/head.png",
+     "sha256": "fc3c8105d27a99b3dc6db3aff199326c7565c041bf2641fe81109dd8a549d46b",
+     "image_to_local": [
+      [
+       0.3333333333333333,
+       0,
+       -150
+      ],
+      [
+       0,
+       0.3333333333333333,
+       -455
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "heads": {
+     "serious": {
+      "path": "three_quarter/head-serious.png",
+      "sha256": "4eab3681edcd8c7adb684fd8857a872cc262cb4d1070681dce594678490b4db3",
+      "image_to_local": [
+       [
+        0.3333333333333333,
+        0,
+        -150
+       ],
+       [
+        0,
+        0.3333333333333333,
+        -455
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     },
+     "shock": {
+      "path": "three_quarter/head-shock.png",
+      "sha256": "29c12c78796c20861d42998d317a30864a1d2721d9029c7338766c5b8d229530",
+      "image_to_local": [
+       [
+        0.3333333333333333,
+        0,
+        -150
+       ],
+       [
+        0,
+        0.3333333333333333,
+        -455
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     },
+     "grin": {
+      "path": "three_quarter/head-grin.png",
+      "sha256": "9086fcf9eb9f4e9b78d79051cb705f71cca635dfc8554a975645183af6aa8089",
+      "image_to_local": [
+       [
+        0.3333333333333333,
+        0,
+        -150
+       ],
+       [
+        0,
+        0.3333333333333333,
+        -455
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     },
+     "deadpan": {
+      "path": "three_quarter/head-deadpan.png",
+      "sha256": "2e14c022e76f638659b41233726e6ae6bab5a02edbdbd2db5fc73dd6bcdc58c2",
+      "image_to_local": [
+       [
+        0.3333333333333333,
+        0,
+        -150
+       ],
+       [
+        0,
+        0.3333333333333333,
+        -455
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   },
+   "arms": {
+    "left": {
+     "socket": [
+      -48.96787733661652,
+      -181.2169022087705
+     ],
+     "exit_normal": [
+      -0.08715574274765824,
+      0.9961946980917455
+     ],
+     "exit_center": [
+      -49.40365605035481,
+      -176.23592871831178
+     ],
+     "outlet_segment": [
+      [
+       -59.94339595616548,
+       -177.158036476582
+      ],
+      [
+       -38.86391614454414,
+       -175.31382096004157
+      ]
+     ],
+     "cuff_depth": 5,
+     "lengths": [
+      60,
+      58
+     ],
+     "pole": 1,
+     "upper_angle_range_deg": [
+      9.0,
+      181.0
+     ],
+     "elbow_bend_range_deg": [
+      3,
+      125
+     ],
+     "max_ik_offset": 95,
+     "ink_width": 4.6,
+     "hand_radius": 9.0,
+     "depth": "near",
+     "layer": "front",
+     "ink_path": {
+      "mode": "continuous",
+      "sag": 5
+     },
+     "cuff": {
+      "path": "three_quarter/cuff-left.png",
+      "sha256": "8996c4c71586470b8e7d979d012c42fbee67c389ebbac318d311c3f8c0961ac9",
+      "image_to_local": [
+       [
+        0.3333333333333333,
+        0,
+        -125
+       ],
+       [
+        0,
+        0.3333333333333333,
+        -265
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     },
+     "poses": {
+      "rest": [
+       96,
+       6
+      ],
+      "reach": [
+       22,
+       12
+      ],
+      "offer": [
+       16,
+       46
+      ],
+      "receive": [
+       38,
+       48
+      ],
+      "retract": [
+       70,
+       30
+      ]
+     }
+    },
+    "right": {
+     "socket": [
+      62.75898702295777,
+      -193.9550615814905
+     ],
+     "exit_normal": [
+      0.3420201433256688,
+      0.9396926207859083
+     ],
+     "exit_center": [
+      64.46908773958612,
+      -189.25659847756094
+     ],
+     "outlet_segment": [
+      [
+       55.39165702279424,
+       -185.952683893035
+      ],
+      [
+       73.546518456378,
+       -192.5605130620869
+      ]
+     ],
+     "cuff_depth": 5,
+     "lengths": [
+      60,
+      58
+     ],
+     "pole": 1,
+     "upper_angle_range_deg": [
+      -16.0,
+      156.0
+     ],
+     "elbow_bend_range_deg": [
+      3,
+      125
+     ],
+     "max_ik_offset": 95,
+     "ink_width": 4.6,
+     "hand_radius": 9.0,
+     "depth": "far",
+     "layer": "back",
+     "ink_path": {
+      "mode": "continuous",
+      "sag": 5
+     },
+     "cuff": {
+      "path": "three_quarter/cuff-right.png",
+      "sha256": "1b64daaa86fca1df2d3fe25e778f851787d10e5c6e4c592eb7cb25d76472eaac",
+      "image_to_local": [
+       [
+        0.3333333333333333,
+        0,
+        -125
+       ],
+       [
+        0,
+        0.3333333333333333,
+        -265
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     },
+     "poses": {
+      "rest": [
+       84,
+       6
+      ],
+      "reach": [
+       4,
+       12
+      ],
+      "offer": [
+       2,
+       48
+      ],
+      "receive": [
+       26,
+       48
+      ],
+      "retract": [
+       60,
+       30
+      ]
+     }
+    }
+   },
+   "legs": {
+    "left": {
+     "hip": [
+      -15,
+      -104
+     ],
+     "ankle": [
+      -17,
+      -9
+     ],
+     "ink_width": 4.6,
+     "foot_size": [
+      17,
+      8
+     ],
+     "foot_forward": 1,
+     "plant_y": 0
+    },
+    "right": {
+     "hip": [
+      15,
+      -104
+     ],
+     "ankle": [
+      18,
+      -9
+     ],
+     "ink_width": 4.6,
+     "foot_size": [
+      17,
+      8
+     ],
+     "foot_forward": 1,
+     "plant_y": 0
+    }
+   },
+   "ink_color": "#3a2a2a",
+   "arm_depth_order": [
+    "right",
+    "left"
+   ],
+   "head_anchor": [
+    7.2,
+    -222.0
+   ],
+   "neck_attachment": {
+    "mount_polygon": [
+     [
+      -5.8,
+      -244
+     ],
+     [
+      20.2,
+      -244
+     ],
+     [
+      20.2,
+      -232
+     ],
+     [
+      -5.8,
+      -232
+     ]
+    ],
+    "min_overlap_fraction": 0.8,
+    "min_overlap_thickness": 4.0
+   },
+   "metadata": {
+    "head": {
+     "head_center": [
+      0.0,
+      -298.0
+     ],
+     "head_width": 190.0
+    },
+    "limb_weight": {
+     "arm_ink_local": 4.6,
+     "hand_radius_local": 9.0,
+     "head_width_local": 190.0,
+     "ratio_ink_to_head": 0.02421052631578947,
+     "sample1_measure": "Sample 1 portrait t=1.0s: head ~245px wide, arm stroke ~6px, hand radius ~12px (ratio ~0.025 / 0.049)"
+    }
+   }
+  }
+ },
+ "style": {
+  "reference": "B6 Sample1 Eiffel V44 portrait",
+  "limbs": "4.6 local continuous ink, 9.0 hand radius at 190 head width"
+ },
+ "provenance": {
+  "method": "Painted entirely from code in tools/build_characters.py with tools/paintkit.py; no bundled reference/test/example raster read",
+  "new_ai_image_calls": 0,
+  "paid_calls": 0
+ },
+ "required_views": [
+  "front",
+  "three_quarter"
+ ]
+}
